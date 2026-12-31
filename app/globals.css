@@ -1,0 +1,12 @@
+@import "tailwindcss";
+
+:root { --paper:#f6f8f7; --ink:#14231f; --muted:#52645e; --line:#cbd6d2; --accent:#0b5d4b; color-scheme: light; }
+@media (prefers-color-scheme: dark) {
+  :root { --paper:#0f1a17; --ink:#e8efec; --muted:#a3b5af; --line:#2b3d37; --accent:#6fcdb0; color-scheme: dark; }
+}
+@theme inline {
+  --color-paper: var(--paper); --color-ink: var(--ink); --color-muted: var(--muted);
+  --color-line: var(--line); --color-accent: var(--accent);
+}
+body { background: var(--paper); color: var(--ink); font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

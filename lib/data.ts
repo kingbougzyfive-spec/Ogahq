@@ -1,0 +1,12 @@
+import { z } from "zod";
+export const types = ["buy", "rent", "land", "commercial"] as const;
+export const checks = ["Advertiser identity checked", "Authority to advertise confirmed", "Listing availability confirmed", "Physical inspection documented", "Documents reviewed by a qualified professional"];
+const text = (max: number) => z.string().trim().min(1).max(max);
+export const listing = z.object({ title: text(120), type: z.enum(types), city: text(60), area: text(60), price: z.coerce.number().positive(), description: text(3000), advertiser: text(120) });
+export const enquiry = z.object({ name: text(80), contact: text(120).min(7), message: text(1500), consent: z.literal("on"), city: z.string().trim().max(60).optional(), type: z.union([z.literal(""), z.enum(types)]).optional(), budget: z.union([z.literal(""), z.coerce.number().positive()]).optional() });
+export const lead = z.object({ title: text(120), location: text(80), contact: z.string().trim().max(120), sourceUrl: z.union([z.literal(""), z.url({ protocol: /^https?$/ })]), snippet: text(500), permission: z.string().trim().max(300) });
+export type Listing = z.infer<typeof listing> & { published: boolean; checks: string[]; createdAt: Date };
+export type Enquiry = z.infer<typeof enquiry> & { propertyId: string | null; userId?: string; status: string; createdAt: Date };
+export type Lead = z.infer<typeof lead> & { createdAt: Date; stage?: string; nextAction?: string; due?: string };
+export const naira = (n: number) => "₦" + n.toLocaleString("en-NG");
+export const contactKey = (c: string) => c.includes("@") ? c.trim().toLowerCase() : c.replace(/\D/g, "").replace(/^234/, "0");
