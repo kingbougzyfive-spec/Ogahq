@@ -5,7 +5,7 @@ import "./globals.css";
 
 export const metadata: Metadata = { metadataBase: new URL(siteUrl()), title: "Ogahq | Nigerian property with clear checks", description: "Buy, rent and find land or commercial property in Nigeria, and see what has been checked on each listing." };
 
-const nav = [["Buy", "/?type=buy#listings"], ["Rent", "/?type=rent#listings"], ["Land", "/?type=land#listings"], ["Commercial", "/?type=commercial#listings"], ["How it works", "/#passport"], ["Partners", "/#partners"], ["Diaspora", "/diaspora"]];
+const nav = [["Buy", "/buy"], ["Rent", "/rent"], ["Land", "/land"], ["Commercial", "/commercial"], ["Cities", "/areas"], ["How it works", "/how-it-works"], ["Tools", "/tools"], ["Diaspora", "/diaspora"]];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -19,7 +19,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <footer className="glass mx-auto my-8 flex max-w-5xl flex-wrap gap-6 px-6 py-6 text-sm">
           <strong>Ogahq</strong>
-          <Link href="/find-property">Find me a property</Link><Link href="/register">Create account</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link>
+          <Link href="/find-property">Find me a property</Link><Link href="/register">Create account</Link><Link href="/about">About</Link><Link href="/partners">Partners</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link>
           <Link href="/admin" prefetch={false}>Staff sign in</Link>
         </footer>
       </body>

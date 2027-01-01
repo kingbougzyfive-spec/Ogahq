@@ -2,7 +2,7 @@ import Link from "next/link";
 import { connection } from "next/server";
 import type { Filter } from "mongodb";
 import { getDb } from "@/lib/db";
-import { checks, naira, types, type Listing } from "@/lib/data";
+import { naira, types, type Listing } from "@/lib/data";
 const field = "p-3";
 
 export default async function Home({ searchParams }: { searchParams: Promise<Record<string, string | string[] | undefined>> }) {
@@ -20,10 +20,6 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
   const cover = new Map(covers.map((c) => [c._id, String(c.photo)]));
   return (
     <main className="home mx-auto max-w-5xl space-y-8 px-4 py-4">
-      <figure className="glass overflow-hidden">
-        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lekki_link_bridge.jpg?width=1200" alt="Lekki-Ikoyi Link Bridge in Lagos" className="h-40 w-full object-cover md:h-56" />
-        <figcaption className="px-4 py-1 text-xs text-muted">Lekki-Ikoyi Link Bridge. <a className="underline" href="https://commons.wikimedia.org/wiki/File:Lekki_link_bridge.jpg">Photo author and licence</a></figcaption>
-      </figure>
       <section className="py-2 text-center">
         <p className="text-sm font-semibold text-accent">Property discovery for Nigeria</p>
         <h1 className="mx-auto mt-3 max-w-3xl text-3xl font-bold tracking-tight md:text-4xl">Know what has been checked before you view.</h1>
@@ -40,7 +36,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
 
       <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
         {[["buy", "Buy a home"], ["rent", "Rent"], ["land", "Buy land"], ["commercial", "Commercial"]].map(([t, label]) => (
-          <Link key={t} href={`/?type=${t}#listings`} className="glass card px-4 py-3 font-semibold">{label} <span aria-hidden>→</span></Link>
+          <Link key={t} href={`/${t}`} className="glass card px-4 py-3 font-semibold">{label} <span aria-hidden>→</span></Link>
         ))}
       </section>
 
@@ -63,21 +59,8 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
         </form>
       </section>
 
-      <section id="passport" className="scroll-mt-32">
-        <h2 className="text-xl font-bold">The Property Passport</h2>
-        <div className="mt-4 grid gap-4 md:grid-cols-5">{checks.map((c, i) => <div key={c} className="glass p-4"><span className="text-2xl font-bold text-accent">{i + 1}</span><p className="mt-2 text-sm">{c}</p></div>)}</div>
-        <p className="mt-3 text-sm text-muted">Each listing shows which of these are recorded. They do not prove ownership or guarantee title.</p>
-      </section>
-
-      <section className="grid gap-5 md:grid-cols-2">
-        <div id="partners" className="glass scroll-mt-32 p-5"><h2 className="text-xl font-bold">For developers and agencies</h2><p className="mt-3 text-muted">Submit listings for review and track which are live.</p><Link href="/find-property" className="mt-5 inline-block rounded-full bg-accent px-5 py-3 text-paper">Ask about partnering</Link></div>
-        <div id="diaspora" className="glass scroll-mt-32 p-5"><h2 className="text-xl font-bold">Buying from abroad?</h2><p className="mt-3 text-muted">Tell us your needs. Ask about viewing coordination and introductions to independent inspectors and lawyers.</p><Link href="/find-property" className="mt-5 inline-block rounded-full bg-accent px-5 py-3 text-paper">Send a request</Link></div>
-      </section>
-      <section>
-        <h2 className="text-xl font-bold">Before you pay</h2>
-        {[["Should I pay before viewing?", "View the property, or send someone you trust, before paying anything."], ["Which documents should I ask for?", "Ask what title documents exist and have a qualified lawyer verify them independently."], ["Does a recorded check guarantee ownership?", "No. Each check records only what it says."], ["What fees should I expect?", "Ask for every fee in writing, including agency, legal and service charges."]].map(([question, answer]) => (
-          <details key={question} className="glass mt-2 px-4 py-3"><summary className="cursor-pointer font-semibold">{question}</summary><p className="mt-2 text-muted">{answer}</p></details>
-        ))}
+      <section className="grid gap-3 md:grid-cols-3">
+        {[["/how-it-works", "Check before you trust", "How the Property Passport works."], ["/diaspora", "Buying from abroad", "Follow each step remotely."], ["/tools", "Plan your money", "Savings and loan calculators."]].map(([href, title, text]) => <Link key={href} href={href} className="glass card p-5"><h2 className="font-bold">{title} →</h2><p className="mt-1 text-sm text-muted">{text}</p></Link>)}
       </section>
     </main>
   );
