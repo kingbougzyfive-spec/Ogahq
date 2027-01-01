@@ -15,9 +15,13 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
   if (type) filter.type = type;
   if (city) filter.city = { $regex: "^" + city.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), $options: "i" };
   if (max > 0) filter.price = { $lte: max };
+  const beds = Number(q.beds);
+  if (beds > 0) filter.bedrooms = { $gte: beds };
   const found = await (await getDb()).collection<Listing>("properties").find(filter).sort(q.sort === "low" ? { price: 1 } : q.sort === "high" ? { price: -1 } : { createdAt: -1 }).limit(30).toArray();
   const covers = await (await getDb()).collection("propertyMedia").aggregate<{ _id: string; photo: unknown }>([{ $match: { propertyId: { $in: found.map((p) => String(p._id)) } } }, { $group: { _id: "$propertyId", photo: { $first: "$_id" } } }]).toArray();
   const cover = new Map(covers.map((c) => [c._id, String(c.photo)]));
+  const db = await getDb();
+  const [live, pros, guides] = await Promise.all([db.collection("properties").countDocuments({ published: true }), db.collection("professionals").countDocuments(), db.collection("articles").find().sort({ createdAt: -1 }).limit(3).toArray()]);
   return (
     <main className="home mx-auto max-w-5xl space-y-8 px-4 py-4">
       <section className="py-2 text-center">
@@ -28,6 +32,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
           <select name="type" defaultValue={type ?? ""} aria-label="Type" className={field}><option value="">All types</option>{types.map((t) => <option key={t}>{t}</option>)}</select>
           <input name="city" defaultValue={city} placeholder="City" aria-label="City" className={field} />
           <input name="max" type="number" defaultValue={max || ""} placeholder="Maximum ₦" aria-label="Maximum price" className={field} />
+          <select name="beds" defaultValue={beds || ""} aria-label="Bedrooms" className={field}><option value="">Any bedrooms</option>{[1, 2, 3, 4, 5].map((n) => <option key={n} value={n}>{n}+ bedrooms</option>)}</select>
           <select name="sort" defaultValue={typeof q.sort === "string" ? q.sort : ""} aria-label="Sort" className={field}><option value="">Newest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
           <button className="rounded-full bg-accent px-8 py-3 text-paper">Search</button>
         </form>
@@ -59,9 +64,14 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
         </form>
       </section>
 
-      <section className="grid gap-3 md:grid-cols-3">
-        {[["/how-it-works", "Check before you trust", "How the Property Passport works."], ["/diaspora", "Buying from abroad", "Follow each step remotely."], ["/tools", "Plan your money", "Savings and loan calculators."]].map(([href, title, text]) => <Link key={href} href={href} className="glass card p-5"><h2 className="font-bold">{title} →</h2><p className="mt-1 text-sm text-muted">{text}</p></Link>)}
+      <section>
+        <h2 className="text-xl font-bold">Everything for your property journey</h2>
+        <div className="mt-3 grid grid-cols-2 gap-3 md:grid-cols-4">
+          {[["/find-property", "Concierge search", "Send your needs once."], ["/areas", "Explore cities", "Start with location."], ["/professionals", "Find professionals", `${pros} listed`], ["/tools", "Calculators", "Savings, loans, yield."], ["/how-it-works", "Property Passport", "See what is checked."], ["/diaspora", "Diaspora desk", "Follow from abroad."], ["/partners", "List with us", "For agencies."], ["/guides", "Guides", "Learn before you pay."]].map(([href, title, text]) => <Link key={href} href={href} className="glass card p-4"><strong>{title}</strong><span className="mt-1 block text-sm text-muted">{text}</span></Link>)}
+        </div>
+        <p className="mt-3 text-center text-sm text-muted">{live} live listings</p>
       </section>
+      {guides.length > 0 && <section><h2 className="text-xl font-bold">Latest guides</h2>{guides.map((a) => <Link key={String(a._id)} href={`/guides/${a._id}`} className="glass mt-2 block px-4 py-3">{a.title}</Link>)}</section>}
     </main>
   );
 }

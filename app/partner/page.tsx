@@ -16,6 +16,7 @@ export default async function Partner() {
       <h2 className="mt-8 text-xl font-semibold">Submit a listing</h2>
       <form action={submitListing} className="mt-3 space-y-3">
         {["title", "city", "area", "price"].map((n) => <label key={n} className="block capitalize">{n}<input name={n} type={n === "price" ? "number" : "text"} required className={field} /></label>)}
+        <label className="block">Bedrooms (blank for land)<input name="bedrooms" type="number" min={0} className={field} /></label>
         <label className="block">Type<select name="type" className={field}>{types.map((t) => <option key={t}>{t}</option>)}</select></label>
         <label className="block">Description<textarea name="description" required className={field} /></label>
         <label className="block">Evidence you can show (authority to advertise, title documents held)<textarea name="evidence" maxLength={500} className={field} /></label>

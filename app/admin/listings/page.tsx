@@ -13,6 +13,7 @@ export default async function Listings() {
       <h1 className="text-2xl font-semibold">Listings</h1>
       <form action={addListing} className="mt-4 space-y-3">
         {["title", "city", "area", "price", "advertiser"].map((n) => <label key={n} className="block capitalize">{n}<input name={n} type={n === "price" ? "number" : "text"} required className={field} /></label>)}
+        <label className="block">Bedrooms (blank for land)<input name="bedrooms" type="number" min={0} className={field} /></label>
         <label className="block">Type<select name="type" className={field}>{types.map((t) => <option key={t}>{t}</option>)}</select></label>
         <label className="block">Description<textarea name="description" required className={field} /></label>
         {checks.map((c) => <label key={c} className="flex gap-2"><input type="checkbox" name="checks" value={c} />{c}</label>)}

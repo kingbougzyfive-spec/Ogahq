@@ -5,7 +5,7 @@ import "./globals.css";
 
 export const metadata: Metadata = { metadataBase: new URL(siteUrl()), title: "Ogahq | Nigerian property with clear checks", description: "Buy, rent and find land or commercial property in Nigeria, and see what has been checked on each listing." };
 
-const nav = [["Buy", "/buy"], ["Rent", "/rent"], ["Land", "/land"], ["Commercial", "/commercial"], ["Cities", "/areas"], ["How it works", "/how-it-works"], ["Tools", "/tools"], ["Diaspora", "/diaspora"]];
+const nav = [["Buy", "/buy"], ["Rent", "/rent"], ["Land", "/land"], ["Commercial", "/commercial"], ["Cities", "/areas"], ["How it works", "/how-it-works"], ["Tools", "/tools"], ["Professionals", "/professionals"], ["Guides", "/guides"], ["Diaspora", "/diaspora"]];
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
