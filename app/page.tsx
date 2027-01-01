@@ -72,6 +72,16 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
         <p className="mt-3 text-center text-sm text-muted">{live} live listings</p>
       </section>
       {guides.length > 0 && <section><h2 className="text-xl font-bold">Latest guides</h2>{guides.map((a) => <Link key={String(a._id)} href={`/guides/${a._id}`} className="glass mt-2 block px-4 py-3">{a.title}</Link>)}</section>}
+      <section>
+        <h2 className="text-xl font-bold">Your journey in four steps</h2>
+        <ol className="mt-3 grid gap-3 sm:grid-cols-2 md:grid-cols-4">{[["Tell us", "City, budget and purpose."], ["Compare", "Prices and recorded checks."], ["Inspect", "See it, or send someone independent."], ["Verify and pay", "Lawyer review before money moves."]].map(([t, d], i) => <li key={t} className="glass p-4"><span className="font-bold text-accent">0{i + 1}</span><h3 className="font-bold">{t}</h3><p className="text-sm text-muted">{d}</p></li>)}</ol>
+      </section>
+      <section className="grid gap-3 md:grid-cols-3">{[["Buyers and renters", "Save, compare and follow your enquiries.", "/register", "Create account"], ["Diaspora", "Plan a purchase from abroad, step by step.", "/diaspora", "See the journey"], ["Agencies and developers", "Submit listings for review.", "/partners", "Partner with us"]].map(([t, d, href, cta]) => <div key={t} className="glass card p-5"><h2 className="font-bold">{t}</h2><p className="mt-1 text-sm text-muted">{d}</p><Link href={href} className="mt-3 inline-block font-semibold text-accent">{cta} →</Link></div>)}</section>
+      <section>
+        <h2 className="text-xl font-bold">Warning signs</h2>
+        <ul className="glass mt-3 grid gap-2 p-5 text-sm md:grid-cols-2">{["Pressure to pay today", "No access for inspection", "Documents sent only as photos", "Payment to an unrelated person", "A price far below similar properties", "Reluctance to involve your lawyer"].map((w) => <li key={w}>⚠ {w}</li>)}</ul>
+      </section>
+      <section className="glass p-6 text-center"><h2 className="text-2xl font-bold">Cannot find it yet?</h2><p className="mt-1 text-muted">Tell us what you need.</p><Link href="/find-property" className="mt-4 inline-block rounded-full bg-accent px-6 py-3 text-paper">Find me a property</Link></section>
     </main>
   );
 }
