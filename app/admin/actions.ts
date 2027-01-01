@@ -2,6 +2,7 @@
 import { revalidatePath } from "next/cache";
 import { ObjectId } from "mongodb";
 import { requireAdmin } from "@/lib/guard";
+import { journey } from "@/lib/journey";
 import { stages } from "@/lib/match";
 import { getDb } from "@/lib/db";
 import { checks, contactKey, lead, listing } from "@/lib/data";
@@ -53,4 +54,12 @@ export async function updateLead(id: string, form: FormData) {
   const key = contactKey(String(found?.contact ?? ""));
   if (stage === "do-not-contact" && key) await db.collection("suppressionRecords").updateOne({ key }, { $set: { key, at: new Date() } }, { upsert: true });
   revalidatePath("/admin/leads");
+}
+
+export async function setJourney(id: string, form: FormData) {
+  const step = Number(form.get("step"));
+  if (!Number.isInteger(step) || step < 0 || step >= journey.length) return;
+  const update = String(form.get("update") ?? "").trim().slice(0, 500);
+  await (await adminDb("enquiry.journey")).collection("enquiries").updateOne({ _id: new ObjectId(id) }, { $set: { step, update } });
+  revalidatePath("/admin/enquiries");
 }

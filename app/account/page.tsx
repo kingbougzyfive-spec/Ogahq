@@ -3,6 +3,7 @@ import { ObjectId } from "mongodb";
 import { requireCustomer } from "@/lib/guard";
 import { getDb } from "@/lib/db";
 import { naira, type Enquiry, type Listing } from "@/lib/data";
+import { journey } from "@/lib/journey";
 import SignOut from "../admin/sign-out";
 import { setSaved } from "./actions";
 
@@ -25,7 +26,14 @@ export default async function Account() {
       ))}
       <h2 className="mt-8 text-xl font-semibold">Your enquiries</h2>
       {sent.length === 0 && <p>Enquiries you send while signed in appear here.</p>}
-      {sent.map((e) => <p key={String(e._id)} className="border-t border-line py-3">{e.message}<br /><span className="text-muted">{e.status === "new" ? "Received" : "We have contacted you"}. Reference {String(e._id)}</span></p>)}
+      {sent.map((e) => (
+        <div key={String(e._id)} className="border-t border-line py-3">
+          <p>{e.message}<br /><span className="text-muted">Reference {String(e._id)}</span></p>
+          <progress value={(e.step ?? 0) + 1} max={journey.length} className="mt-2 w-full" aria-label="Journey progress" />
+          <p className="font-semibold">Step {(e.step ?? 0) + 1} of {journey.length}: {journey[e.step ?? 0]}</p>
+          {e.update && <p>{e.update}</p>}
+        </div>
+      ))}
     </main>
   );
 }

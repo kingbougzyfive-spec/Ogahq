@@ -1,5 +1,7 @@
 import { requireAdmin } from "@/lib/guard";
 import { getDb } from "@/lib/db";
+import { journey } from "@/lib/journey";
+import { setJourney } from "../actions";
 import { match } from "@/lib/match";
 import { naira, type Enquiry, type Listing } from "@/lib/data";
 import { markContacted } from "../actions";
@@ -12,7 +14,8 @@ export default async function Enquiries() {
     <main className="mx-auto max-w-2xl px-6 py-10">
       <h1 className="text-2xl font-semibold">Enquiries</h1>
       {all.map((e) => (
-        <form key={String(e._id)} action={markContacted.bind(null, String(e._id))} className="mt-4 border-t border-line pt-3">
+        <div key={String(e._id)}>
+        <form action={markContacted.bind(null, String(e._id))} className="mt-4 border-t border-line pt-3">
           <p><strong>{e.name}</strong>, {e.contact} ({e.status})<br />{e.message}<br /><span className="text-sm text-muted">{e.propertyId ? `Property ${e.propertyId}` : "Property request"}</span></p>
           {!e.propertyId && listings.flatMap((p) => {
             const m = match({ city: e.city, type: e.type || undefined, budget: Number(e.budget) || undefined }, p);
@@ -22,6 +25,14 @@ export default async function Enquiries() {
           ))}
           {e.status === "new" && <button className="underline">Mark contacted</button>}
         </form>
+        {e.userId && (
+          <form action={setJourney.bind(null, String(e._id))} className="mt-2 grid gap-2">
+            <select name="step" defaultValue={e.step ?? 0} aria-label="Journey step" className="p-2">{journey.map((s, i) => <option key={s} value={i}>{s}</option>)}</select>
+            <input name="update" defaultValue={e.update} maxLength={500} placeholder="Update the customer will see" aria-label="Customer update" className="p-2" />
+            <button className="text-left underline">Save progress</button>
+          </form>
+        )}
+        </div>
       ))}
     </main>
   );

@@ -20,6 +20,10 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
   const cover = new Map(covers.map((c) => [c._id, String(c.photo)]));
   return (
     <main className="home mx-auto max-w-5xl space-y-8 px-4 py-4">
+      <figure className="glass overflow-hidden">
+        <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Lekki_link_bridge.jpg?width=1200" alt="Lekki-Ikoyi Link Bridge in Lagos" className="h-40 w-full object-cover md:h-56" />
+        <figcaption className="px-4 py-1 text-xs text-muted">Lekki-Ikoyi Link Bridge. <a className="underline" href="https://commons.wikimedia.org/wiki/File:Lekki_link_bridge.jpg">Photo author and licence</a></figcaption>
+      </figure>
       <section className="py-2 text-center">
         <p className="text-sm font-semibold text-accent">Property discovery for Nigeria</p>
         <h1 className="mx-auto mt-3 max-w-3xl text-3xl font-bold tracking-tight md:text-4xl">Know what has been checked before you view.</h1>
@@ -31,7 +35,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
           <select name="sort" defaultValue={typeof q.sort === "string" ? q.sort : ""} aria-label="Sort" className={field}><option value="">Newest</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select>
           <button className="rounded-full bg-accent px-8 py-3 text-paper">Search</button>
         </form>
-        <div className="mt-3 flex flex-wrap justify-center gap-2 text-sm">{["Lagos", "Abuja", "Port Harcourt", "Ibadan", "Enugu"].map((c) => <Link key={c} href={`/?city=${encodeURIComponent(c)}#listings`} className="glass px-3 py-1">{c}</Link>)}</div>
+        <div className="mt-3 flex flex-wrap justify-center gap-2 text-sm">{["Lagos", "Abuja", "Port Harcourt", "Ibadan", "Enugu", "Benin City", "Uyo", "Kano", "Asaba"].map((c) => <Link key={c} href={`/?city=${encodeURIComponent(c)}#listings`} className="glass px-3 py-1">{c}</Link>)}</div>
       </section>
 
       <section className="grid grid-cols-2 gap-3 md:grid-cols-4">
