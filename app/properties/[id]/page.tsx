@@ -4,6 +4,7 @@ import { getDb } from "@/lib/db";
 import { checks, naira, type Listing } from "@/lib/data";
 import { currentUser } from "@/lib/guard";
 import { setSaved } from "@/app/account/actions";
+import CostCalculator from "@/app/cost-calculator";
 import EnquiryForm from "@/app/enquiry-form";
 
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }) {
@@ -34,6 +35,7 @@ export default async function Property({ params, searchParams }: { params: Promi
       <h2 className="mt-8 text-xl font-semibold">Property Passport</h2>
       <ul>{checks.map((c) => <li key={c} className="border-b border-line py-2">{c}: {p.checks.includes(c) ? "recorded" : "not recorded"}</li>)}</ul>
       <p className="mt-2 text-sm text-muted">These checks do not prove ownership or guarantee title.</p>
+      <CostCalculator price={p.price} />
       <h2 className="mt-8 text-xl font-semibold">Enquire</h2>
       <EnquiryForm propertyId={id} {...await searchParams} />
     </main>
