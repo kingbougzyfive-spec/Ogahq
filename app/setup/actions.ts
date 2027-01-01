@@ -16,7 +16,6 @@ export async function setupAdmin(form: FormData) {
   if (password.length < 8 || password.length > 128) redirect("/setup?error=password");
   const db = await getDb();
   const users = db.collection("users");
-  await users.createIndex({ email: 1 }, { unique: true });
   if (await users.findOne({ role: "super_admin" })) redirect("/login");
   if (await users.findOne({ email })) redirect("/setup?error=taken");
   const settings = db.collection<{ _id: string; at: Date }>("systemSettings");

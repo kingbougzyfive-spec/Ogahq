@@ -5,6 +5,7 @@ import { checks, naira, type Listing } from "@/lib/data";
 import { currentUser } from "@/lib/guard";
 import { setSaved } from "@/app/account/actions";
 import { siteUrl } from "@/lib/site";
+import { RememberViewed } from "@/app/recently-viewed";
 import CostCalculator from "@/app/cost-calculator";
 import EnquiryForm from "@/app/enquiry-form";
 
@@ -39,6 +40,7 @@ export default async function Property({ params, searchParams }: { params: Promi
       <p className="mt-2 text-sm text-muted">These checks do not prove ownership or guarantee title.</p>
       <p className="mt-4 flex flex-wrap gap-4 text-sm">Share:{[["WhatsApp", "https://wa.me/?text="], ["Facebook", "https://www.facebook.com/sharer/sharer.php?u="], ["X", "https://twitter.com/intent/tweet?url="]].map(([name, base]) => <a key={name} className="underline" target="_blank" rel="noreferrer" href={base + encodeURIComponent(`${siteUrl()}/properties/${id}`)}>{name}</a>)}</p>
       {similar.length > 0 && <section className="mt-6"><h2 className="text-xl font-semibold">Similar in {p.city}</h2>{similar.map((s) => <a key={String(s._id)} href={`/properties/${s._id}`} className="block border-b border-line py-2">{s.title}, {naira(s.price)}</a>)}</section>}
+      <RememberViewed id={id} title={p.title} />
       <CostCalculator price={p.price} />
       <h2 className="mt-8 text-xl font-semibold">Enquire</h2>
       <EnquiryForm propertyId={id} {...await searchParams} />

@@ -1,3 +1,4 @@
+import RecentlyViewed from "./recently-viewed";
 import Link from "next/link";
 import { connection } from "next/server";
 import type { Filter } from "mongodb";
@@ -82,6 +83,7 @@ export default async function Home({ searchParams }: { searchParams: Promise<Rec
         <ul className="glass mt-3 grid gap-2 p-5 text-sm md:grid-cols-2">{["Pressure to pay today", "No access for inspection", "Documents sent only as photos", "Payment to an unrelated person", "A price far below similar properties", "Reluctance to involve your lawyer"].map((w) => <li key={w}>⚠ {w}</li>)}</ul>
       </section>
       <section className="glass p-6 text-center"><h2 className="text-2xl font-bold">Cannot find it yet?</h2><p className="mt-1 text-muted">Tell us what you need.</p><Link href="/find-property" className="mt-4 inline-block rounded-full bg-accent px-6 py-3 text-paper">Find me a property</Link></section>
+      <RecentlyViewed />
     </main>
   );
 }

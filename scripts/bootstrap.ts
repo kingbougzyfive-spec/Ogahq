@@ -24,7 +24,6 @@ async function main() {
   if (password.length < 8) throw new Error("Password too short.");
 
   const db = await getDb();
-  await db.collection("users").createIndex({ email: 1 }, { unique: true });
   if (await db.collection("users").findOne({ role: "super_admin" })) throw new Error("A super admin already exists.");
   const settings = db.collection<{ _id: string; at: Date }>("systemSettings");
   await settings.insertOne({ _id: "bootstrap", at: new Date() }); // fails if already used

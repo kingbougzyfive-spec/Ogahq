@@ -11,6 +11,11 @@ export function createAuth(database: BetterAuthOptions["database"], secret: stri
   return betterAuth({
     database,
     secret,
+    // Same-site requests are allowed on whichever address serves the app (preview links, custom domain).
+    trustedOrigins: (request?: Request) => {
+      const host = request?.headers.get("host");
+      return host ? [`https://${host}`] : [];
+    },
     baseURL: process.env.APP_URL ?? (vercel ? `https://${vercel}` : "http://localhost:3000"),
     emailAndPassword: {
       enabled: true,

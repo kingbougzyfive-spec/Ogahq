@@ -20,6 +20,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Link href="/dashboard" prefetch={false} className="rounded-full bg-accent px-4 py-2 text-sm text-paper">Sign in</Link>
         </header>
         {children}
+        {process.env.CONTACT_WHATSAPP && <a href={`https://wa.me/${process.env.CONTACT_WHATSAPP.replace(/\D/g, "")}`} target="_blank" rel="noreferrer" className="fixed bottom-4 right-4 z-20 rounded-full bg-accent px-5 py-3 font-semibold text-paper shadow-lg">WhatsApp us</a>}
         <footer className="glass mx-auto my-8 flex max-w-5xl flex-wrap gap-6 px-6 py-6 text-sm">
           <strong>Ogahq</strong>
           <Link href="/find-property">Find me a property</Link><Link href="/register">Create account</Link><Link href="/about">About</Link><Link href="/partners">Partners</Link><Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link>
