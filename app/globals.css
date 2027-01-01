@@ -10,3 +10,21 @@
 }
 body { background: var(--paper); color: var(--ink); font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* Glass design layer */
+:root { --glass: rgb(255 255 255 / .6); --edge: rgb(255 255 255 / .85); }
+@media (prefers-color-scheme: dark) { :root { --glass: rgb(255 255 255 / .06); --edge: rgb(255 255 255 / .14); } }
+html { scroll-behavior: smooth; }
+body { min-height: 100vh; background:
+  radial-gradient(40rem 30rem at 0% 0%, rgb(20 184 148 / .28), transparent 70%),
+  radial-gradient(36rem 28rem at 100% 10%, rgb(240 180 70 / .22), transparent 70%),
+  radial-gradient(44rem 36rem at 60% 100%, rgb(56 130 220 / .18), transparent 70%),
+  var(--paper); background-attachment: fixed; }
+.glass, main:not(.home) { background: var(--glass); border: 1px solid var(--edge); border-radius: 1.5rem;
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); box-shadow: 0 20px 50px rgb(10 50 40 / .12); }
+main:not(.home) { margin-top: 2rem; width: calc(100% - 2rem); }
+main input:not([type=checkbox]), main select, main textarea { background: var(--glass); border: 1px solid var(--line); border-radius: .8rem; }
+main select option { background: var(--paper); color: var(--ink); }
+button.bg-accent, a.bg-accent { border-radius: 999px; font-weight: 600; }
+.card { transition: transform .2s; } .card:hover { transform: translateY(-4px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .card { transition: none; } }
