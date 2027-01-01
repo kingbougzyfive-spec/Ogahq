@@ -15,7 +15,7 @@ export function createAuth(database: BetterAuthOptions["database"], secret: stri
     emailAndPassword: {
       enabled: true,
       // Public sign-up creates customers only: "role" cannot be set by the caller.
-      minPasswordLength: 12,
+      minPasswordLength: 8,
       password: { hash: (p) => hash(p), verify: ({ hash: h, password }) => verify(h, password) },
     },
     user: {

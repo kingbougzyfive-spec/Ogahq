@@ -19,7 +19,7 @@ export default function PasswordForm() {
       <h1 className="text-2xl font-semibold">Change password</h1>
       <form action={change} className="mt-6 space-y-4">
         <label className="block">Current password<input className={field} name="current" type="password" required /></label>
-        <label className="block">New password (12+ characters)<input className={field} name="next" type="password" minLength={12} required /></label>
+        <label className="block">New password (8+ characters)<input className={field} name="next" type="password" minLength={8} required /></label>
         <button className={button}>Change password</button>
       </form>
       <p role="status" className="mt-4">{message}</p>

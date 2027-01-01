@@ -11,9 +11,9 @@ export async function setupAdmin(form: FormData) {
   const email = process.env.ADMIN_BOOTSTRAP_EMAIL?.trim().toLowerCase();
   const secret = process.env.ADMIN_BOOTSTRAP_SECRET;
   const password = String(form.get("password") ?? "");
-  if (!email || !secret || secret.length < 32) redirect("/setup?error=settings");
+  if (!email || !secret || secret.length < 12) redirect("/setup?error=settings");
   if (!same(String(form.get("secret") ?? ""), secret)) redirect("/setup?error=secret");
-  if (password.length < 12 || password.length > 128) redirect("/setup?error=password");
+  if (password.length < 8 || password.length > 128) redirect("/setup?error=password");
   const db = await getDb();
   const users = db.collection("users");
   await users.createIndex({ email: 1 }, { unique: true });

@@ -22,7 +22,7 @@ export default function Register() {
       <form action={submit} className="mt-6 space-y-4">
         <label className="block">Name<input className={field} name="name" required maxLength={80} /></label>
         <label className="block">Email<input className={field} name="email" type="email" required /></label>
-        <label className="block">Password (12+ characters)<input className={field} name="password" type="password" minLength={12} required /></label>
+        <label className="block">Password (8+ characters)<input className={field} name="password" type="password" minLength={8} required /></label>
         <p className="text-sm text-muted">By continuing you accept the <Link className="underline" href="/terms">terms</Link> and <Link className="underline" href="/privacy">privacy notice</Link>.</p>
         <button className={button}>Create account</button>
       </form>

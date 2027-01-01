@@ -1,7 +1,7 @@
 import type { createAuth } from "./auth";
 
 export async function createAccount(auth: ReturnType<typeof createAuth>, email: string, password: string, role: "super_admin" | "partner", name: string) {
-  if (password.length < 12) throw new Error("Password must be at least 12 characters.");
+  if (password.length < 8) throw new Error("Password must be at least 8 characters.");
   const ctx = await auth.$context;
   const passwordHash = await ctx.password.hash(password);
   const user = await ctx.internalAdapter.createUser({ email: email.toLowerCase(), name, emailVerified: true, role }, { method: "admin" });

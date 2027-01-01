@@ -12,7 +12,7 @@ export default async function Partners() {
       <form action={addPartner} className="mt-4 space-y-3">
         <label className="block">Organisation name<input name="name" required className={field} /></label>
         <label className="block">Email<input name="email" type="email" required className={field} /></label>
-        <label className="block">Temporary password (12+ characters)<input name="password" type="password" minLength={12} required className={field} /></label>
+        <label className="block">Temporary password (8+ characters)<input name="password" type="password" minLength={8} required className={field} /></label>
         <button className="rounded bg-accent px-4 py-2 text-paper">Create partner</button>
       </form>
       {all.map((p) => (

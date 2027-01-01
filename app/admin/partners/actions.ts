@@ -8,7 +8,7 @@ import { createAccount } from "@/lib/create-admin";
 
 export async function addPartner(form: FormData) {
   const { user } = await requireAdmin();
-  const data = z.object({ name: z.string().trim().min(2).max(120), email: z.email(), password: z.string().min(12).max(128) }).parse(Object.fromEntries(form));
+  const data = z.object({ name: z.string().trim().min(2).max(120), email: z.email(), password: z.string().min(8).max(128) }).parse(Object.fromEntries(form));
   const db = await getDb();
   if (await db.collection("users").findOne({ email: data.email.toLowerCase() })) throw new Error("That email already has an account.");
   await createAccount(getAuth(), data.email, data.password, "partner", data.name);

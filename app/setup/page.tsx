@@ -4,7 +4,7 @@ import { getDb } from "@/lib/db";
 import { setupAdmin } from "./actions";
 
 export const metadata = { title: "Admin setup | Ogahq", robots: { index: false } };
-const errors: Record<string, string> = { settings: "Add ADMIN_BOOTSTRAP_EMAIL and ADMIN_BOOTSTRAP_SECRET (32+ characters) in Vercel, then redeploy.", secret: "That secret does not match.", password: "Use 12 to 128 characters.", taken: "That email already has an account. Choose another ADMIN_BOOTSTRAP_EMAIL." };
+const errors: Record<string, string> = { settings: "Add ADMIN_BOOTSTRAP_EMAIL and ADMIN_BOOTSTRAP_SECRET (12+ characters) in Vercel, then redeploy.", secret: "That secret does not match.", password: "Use 8 to 128 characters.", taken: "That email already has an account. Choose another ADMIN_BOOTSTRAP_EMAIL." };
 
 export default async function Setup({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
   await connection();
@@ -17,7 +17,7 @@ export default async function Setup({ searchParams }: { searchParams: Promise<{ 
         <form action={setupAdmin} className="mt-4 space-y-3">
           {error && <p role="alert">{errors[error] ?? "Setup failed."}</p>}
           <label className="block">Bootstrap secret<input name="secret" type="password" required className="mt-1 w-full p-3" /></label>
-          <label className="block">New admin password<input name="password" type="password" minLength={12} maxLength={128} required className="mt-1 w-full p-3" /></label>
+          <label className="block">New admin password<input name="password" type="password" minLength={8} maxLength={128} required className="mt-1 w-full p-3" /></label>
           <button className="bg-accent px-5 py-3 text-paper">Create admin</button>
         </form>
       )}

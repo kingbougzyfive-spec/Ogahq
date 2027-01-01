@@ -18,10 +18,10 @@ async function ask(question: string) {
 
 async function main() {
   const { ADMIN_BOOTSTRAP_EMAIL: email, ADMIN_BOOTSTRAP_SECRET: secret } = process.env;
-  if (!email || !secret || secret.length < 32) throw new Error("Set ADMIN_BOOTSTRAP_EMAIL and ADMIN_BOOTSTRAP_SECRET in .env.local.");
+  if (!email || !secret || secret.length < 12) throw new Error("Set ADMIN_BOOTSTRAP_EMAIL and ADMIN_BOOTSTRAP_SECRET in .env.local.");
   if ((await ask("Bootstrap secret: ")) !== secret) throw new Error("Wrong secret.");
-  const password = await ask("New admin password (12+ characters): ");
-  if (password.length < 12) throw new Error("Password too short.");
+  const password = await ask("New admin password (8+ characters): ");
+  if (password.length < 8) throw new Error("Password too short.");
 
   const db = await getDb();
   await db.collection("users").createIndex({ email: 1 }, { unique: true });
