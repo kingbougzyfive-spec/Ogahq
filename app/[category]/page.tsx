@@ -12,7 +12,8 @@ const stories = {
 } as const;
 
 export default async function Category({ params }: { params: Promise<{ category: string }> }) {
-  const category = types.find((t) => t === (await params).category);
+  const { category: slug } = await params;
+  const category = types.find((t) => t === slug);
   if (!category) notFound();
   const [eyebrow, title, intro, ...steps] = stories[category];
   const found = await (await getDb()).collection<Listing>("properties").find({ published: true, type: category }).sort({ createdAt: -1 }).limit(12).toArray();
