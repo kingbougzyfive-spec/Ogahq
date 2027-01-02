@@ -4,7 +4,7 @@ export const dynamic = "force-dynamic";
 
 /** Reports only whether settings are present, never their values or any error text. */
 export async function GET() {
-  const password = process.env.ADMIN_PASSWORD;
+  const password = process.env.ADMIN_PASSWORD?.trim();
   const report = {
     version: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? "local",
     adminEmail: process.env.ADMIN_EMAIL?.trim() ? "set" : "missing",

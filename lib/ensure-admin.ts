@@ -9,7 +9,7 @@ import { getDb } from "./db";
  */
 export async function ensureAdmin(): Promise<string | null> {
   const email = process.env.ADMIN_EMAIL?.trim().toLowerCase();
-  const password = process.env.ADMIN_PASSWORD;
+  const password = process.env.ADMIN_PASSWORD?.trim();
   try {
     const users = (await getDb()).collection("users");
     if (!email || !password || password.length < 8) {
